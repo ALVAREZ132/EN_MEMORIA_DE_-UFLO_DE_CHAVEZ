@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- 
+  METAINFORMACIÓN Y CONFIGURACIÓN DE LA PÁGINA
+  Esta sección contiene información técnica que no es visible directamente en la página,
+  pero es esencial para su correcto funcionamiento y visualización.
+-->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RECUERDOS INOLVIDABLES</title>
+
+<!-- 
+  ESTILOS CSS - APARIENCIA VISUAL
+  En esta sección definimos todos los aspectos visuales de la página:
+  colores, tamaños, fuentes, disposición de elementos, etc.
+-->
+<style>
+  /* Configuración global para todos los elementos */
+  * { 
+    box-sizing: border-box; 
+    scroll-behavior: smooth; 
+  }
+  
+  /* Estilos del cuerpo principal de la página */
+  body { 
+    margin: 0; 
+    font-family: 'Segoe UI', sans-serif; 
+    background-color: #f0f0f0; 
+    color: #333; 
+  }
+  
+  /* Encabezado fijo en la parte superior */
+  header {
+    position: fixed; 
+    top: 0; 
+    width: 100%; 
+    background-color: #1c1c1c; 
+    color: white;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    padding: 10px 20px; 
+    z-index: 1000;
+  }
+  
+  /* Estilo para el título principal */
+  .titulo { 
+    font-size: 22px; 
+    font-weight: bold; 
+  }
+  
+  /* Estilo para el nombre de la persona (color amarillo) */
+  .nombre-persona { 
+    font-size: 18px; 
+    font-weight: bold; 
+    color: #f4d03f; 
+    margin-top: 5px; 
+  }
+  
+  /* Icono del menú hamburguesa para dispositivos móviles */
+  .menu-icono { 
+    font-size: 24px; 
+    cursor: pointer; 
+    position: absolute; 
+    right: 20px; 
+    top: 10px; 
+  }
+  
+  /* Menú de navegación (inicialmente oculto en móviles) */
+  nav {
+    display: none; 
+    flex-direction: column; 
+    background-color: #333; 
+    position: fixed; 
+    top: 50px; 
+    right: 20px;
+    border-radius: 8px; 
+    overflow: hidden; 
+    z-index: 999;
+  }
+  
+  /* Estilos para los enlaces del menú */
+  nav a { 
+    padding: 10px 15px; 
+    color: white; 
+    text-decoration: none; 
+    border-bottom: 1px solid #444; 
+  }
+  
+  /* Efecto al pasar el ratón sobre los enlaces */
+  nav a:hover { 
+    background-color: #555; 
+  }
+  
+  /* Estilos para las secciones de contenido */
+  section { 
+    padding: 120px 20px 60px; 
+    max-width: 1200px; 
+    margin: auto; 
+    border-radius: 8px; 
+    margin-bottom: 40px; 
+  }
+  
+  /* Color de fondo para secciones impares */
+  section:nth-child(odd) { 
+    background-color: #fffbe6; 
+  }
+  
+  /* Color de fondo para secciones pares */
+  section:nth-child(even) { 
+    background-color: #eafaf1; 
+  }
+  
+  /* Estilos para los títulos de sección */
+  h2 { 
+    color: #1c1c1c; 
+    border-bottom: 2px solid #999; 
+    padding-bottom: 5px; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+  }
+  
+  /* Estrella decorativa antes de cada título */
+  h2::before { 
+    content: "★"; 
+    color: #f4d03f; 
+    font-size: 20px; 
+  }
+  
+  /* Estilos para los párrafos de texto */
+  p { 
+    font-size: 16px; 
+    line-height: 1.6; 
+    text-align: justify; 
+  }
+  
+  /* Contenedor de galería con diseño de cuadrícula */
+  .galeria { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 20px; 
+    margin-top: 20px; 
+  }
+  
+  /* Estilos para cada cuadro de la galería */
+  .cuadro {
+    background-color: white; 
+    border: 1px solid #ccc; 
+    border-radius: 10px;
+    padding: 10px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  /* Efecto de aumento al pasar el ratón sobre los cuadros */
+  .cuadro:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25); 
+  }
+  
+  /* Estilos para las imágenes dentro de los cuadros */
+  .cuadro img { 
+    width: 100%; 
+    border-radius: 8px; 
+  }
+  
+  /* Estilos para las descripciones de las imágenes */
+  .cuadro figcaption { 
+    font-size: 14px; 
+    margin-top: 10px; 
+    color: #444; 
+    font-style: italic; 
+    text-align: justify; 
+  }
+  
+  /* Estilos para el pie de página */
+  footer { 
+    text-align: center; 
+    padding: 20px; 
+    background-color: #1c1c1c; 
+    color: white; 
+  }
+  
+  /* Botón "ir arriba" (inicialmente oculto) */
+  #top-btn {
+    position: fixed; 
+    bottom: 20px; 
+    right: 20px; 
+    background-color: #1c1c1c;
+    color: white; 
+    border: none; 
+    padding: 10px 14px; 
+    border-radius: 50%;
+    font-size: 18px; 
+    cursor: pointer; 
+    display: none; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  }
+  
+  /* 
+    MEDIA QUERY - ESTILOS PARA PANTALLAS GRANDES
+    Estos estilos solo se aplican en dispositivos con pantallas de 600px o más
+  */
+  @media screen and (min-width: 600px) {
+    /* En pantallas grandes, el menú se muestra siempre en horizontal */
+    nav { 
+      position: static; 
+      display: flex; 
+      flex-direction: row; 
+      justify-content: center; 
+      background-color: transparent; 
+      margin-top: 10px; 
+    }
+    nav a { 
+      border: none; 
+      color: white; 
+    }
+    /* Oculta el icono de hamburguesa en pantallas grandes */
+    .menu-icono { 
+      display: none; 
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 
+  ENCABEZADO DE LA PÁGINA
+  Contiene el título, nombre y menú de navegación.
+  Se mantiene fijo en la parte superior al hacer scroll.
+-->
+<header>
+  <div class="titulo">RECUERDOS INOLVIDABLES</div>
+  <div class="nombre-persona">Ñuflo de Chávez</div>
+  <div class="menu-icono" onclick="toggleMenu()">☰</div>
+  <nav id="nav-menu">
+    <a href="#infancia">Infancia</a>
+    <a href="#juventud">Juventud</a>
+    <a href="#exploraciones">Exploraciones</a>
+    <a href="#fundacion">Fundación</a>
+    <a href="#conflictos">Conflictos</a>
+    <a href="#legado">Legado</a>
+  </nav>
+</header>
+
+<!-- 
+  SECCIÓN INFANCIA
+  Primera sección de contenido con información sobre la infancia de Ñuflo de Chávez
+-->
+<section id="infancia">
+  <h2>Infancia</h2>
+  <p>Ñuflo de Chávez nació en 1518 en Trujillo, España, en el seno de una familia hidalga. Desde pequeño mostró curiosidad y espíritu aventurero, aprendiendo sobre mapas, historia y exploraciones. Su entorno familiar fomentó valores de disciplina, estudio y liderazgo, preparando el camino para sus futuras expediciones. Además, se interesó por los relatos de conquistadores y exploradores que narraban viajes hacia tierras lejanas, lo que sembró en él la pasión por descubrir lo desconocido.</p>
+  <div class="galeria">
+    <figure class="cuadro">
+      <img src="que-ver-en-trujillo01.jpg" alt="Trujillo">
+      <figcaption>Vista histórica de Trujillo, donde Ñuflo vivió sus primeros años. Rodeado de calles empedradas, iglesias y plazas, la ciudad ofrecía un ambiente que estimuló su curiosidad por la geografía y las culturas.</figcaption>
+    </figure>
+    <figure class="cuadro">
+      <img src="Ñuflo_de_chavez_estudiando.jpg" alt="Estudiando mapas">
+      <figcaption>Ñuflo estudiando mapas antiguos y cartas de navegación que detallaban las costas y rutas hacia América. Aprendió técnicas de orientación y lectura de mapas que le serían fundamentales en sus expediciones.</figcaption>
+    </figure>
+    <figure class="cuadro">
+      <img src="Ñuflo_de_chavez_reunion.jpg" alt="Familia">
+      <figcaption>Una reunión familiar típica en Trujillo. Aquí recibió enseñanza y consejos de sus padres y mayores, cultivando valores de respeto, disciplina y curiosidad intelectual que marcarían su vida.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 
+  SECCIÓN JUVENTUD
+  Segunda sección con información sobre la juventud y primeros viajes de Ñuflo de Chávez
+-->
+<section id="juventud">
+  <h2>Juventud</h2>
+  <p>Durante su juventud, Ñuflo decidió viajar a América, impulsado por el deseo de aventura y la búsqueda de oportunidades. Participó en expediciones hacia Perú y el Alto Perú, donde comenzó a familiarizarse con la geografía, flora, fauna y culturas locales. Se destacó por su capacidad de liderazgo, valentía y habilidad para establecer relaciones con las comunidades indígenas, aprendiendo sus costumbres y tradiciones.</p>
+  <div class="galeria">
+    <figure class="cuadro">
+      <img src="Expedicion.jpg" alt="Viaje al Nuevo Mundo">
+      <figcaption>Embarque rumbo a América, dejando su hogar en España. El viaje en barco era largo y peligroso, con tormentas y enfermedades, pero Ñuflo mantuvo el ánimo de su tripulación.</figcaption>
+    </figure>
+    <figure class="cuadro">
+      <img src="Ñuflo_exploracion.jpg" alt="Exploración">
+      <figcaption>Explorando ríos, montañas y selvas, descubriendo territorios desconocidos para los europeos y estudiando sus recursos naturales, clave para futuros asentamientos.</figcaption>
+    </figure>
+    <figure class="cuadro">
+      <img src="Interaccion_nativos.jpg" alt="Aprendizaje">
+      <figcaption>Interacción con comunidades indígenas, aprendiendo sus idiomas, costumbres y formas de gobierno, lo que permitió establecer alianzas y respeto mutuo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 
+  SECCIÓN EXPLORACIONES
+  Tercera sección sobre las exploraciones de Ñuflo de Chávez en el oriente boliviano
+-->
+<section id="exploraciones">
+  <h2>Exploraciones</h2>
+  <p>Ñuflo exploró profundamente el oriente boliviano, recorriendo selvas, ríos y llanuras, registrando cada descubrimiento en mapas y anotaciones. Analizó el terreno para planificar asentamientos seguros, con acceso a agua, recursos agrícolas y comercio. Su capacidad de organización y su habilidad diplomática le permitieron establecer relaciones pacíficas con pueblos indígenas.</p>
+  <div class="galeria">
+    <figure class="cuadro">
+      <img src="Selva.jpg" alt="Selva boliviana">
+      <figcaption>Recorriendo la densa selva del oriente boliviano, enfrentando animales salvajes, ríos caudalosos y tormentas tropicales, lo que requirió liderazgo y resistencia física.</figcaption>
+    </figure>
+    <figure class="cuadro">
+      <img src="Bolivia-mapa.png" alt="Mapa">
+      <figcaption>Mapas detallados que Ñuflo elaboró para registrar ríos, montañas y caminos transitables, utilizados posteriormente para la fundación de ciudades y rutas comerciales.</figcaption>
+    </figure>
+    <figure class="cuadro">
+      <img src="Pueblos.jpg" alt="Interacción con indígenas">
+      <figcaption>Alianzas con comunidades locales, intercambio de conocimientos sobre agricultura y defensa, consolidando la cooperación que aseguraría la estabilidad de los futuros asentamientos.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 
+  SECCIÓN FUNDACIÓN
+  Cuarta sección sobre la fundación de Santa Cruz de la Sierra
+-->
+<section id="fundacion">
+  <h2>Fundación de Santa Cruz</h2>
+  <p>El 26 de febrero de 1561, Ñuflo de Chávez fundó Santa Cruz de la Sierra. Planificó la ubicación de plazas, viviendas y fortificaciones, integrando colonos e indígenas. Impulsó la agricultura, el comercio y la convivencia cultural, asegurando que la ciudad creciera de forma organizada y sostenible.</p>
+  <div class="galeria">
+    <figure class="cuadro">
+      <img src="Fundacion.jpg" alt="Fundación">
+      <figcaption>Momento de la fundación de la ciudad. Ñuflo estableció normas y estructuras administrativas, sentando las bases de un asentamiento duradero y seguro.</figcaption>
+    </figure>
+    <figure class="cuadro">
+      <img src="Primeros_edificios.jpeg" alt="Primeros edificios">
+      <figcaption>Primeros edificios construidos bajo su supervisión, destinados a viviendas, administración y espacios de encuentro cultural, reflejando su visión urbana.</figcaption>
+    </figure>
+    <figure class="cuadro">
+      <img src="Planificacion.jpeg" alt="Ciudad temprana">
+      <figcaption>Vista inicial de Santa Cruz de la Sierra, mostrando la planificación estratégica de Ñuflo y su capacidad de integración cultural entre colonos e indígenas.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 
+  SECCIÓN CONFLICTOS
+  Quinta sección sobre los conflictos y desafíos que enfrentó Ñuflo de Chávez
+-->
+<section id="conflictos">
+  <h2>Conflictos y Desafíos</h2>
+  <p>Ñuflo enfrentó emboscadas, disputas territoriales y tensiones con otros colonos. Gracias a su liderazgo y alianzas estratégicas, logró mantener la paz y la seguridad de los asentamientos. Su capacidad de negociación y fortaleza militar fueron clave para la consolidación de Santa Cruz.</p>
+  <div class="galeria">
+    <figure class="cuadro">
+      <img src="Defensa.jpg" alt="Defensa">
+      <figcaption>Defendiendo los asentamientos frente a ataques, organizando la defensa y asegurando la protección de colonos e indígenas aliados.</figcaption>
+    </figure>
+    <figure class="cuadro">
+      <img src="Alianzas.jpg" alt="Alianzas">
+      <figcaption>Estableciendo alianzas con pueblos indígenas y otros líderes, fomentando la cooperación y la convivencia pacífica en la región.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 
+  SECCIÓN LEGADO
+  Sexta y última sección sobre el legado de Ñuflo de Chávez
+-->
+<section id="legado">
+  <h2>Legado</h2>
+  <p>Ñuflo de Chávez falleció en 1568, dejando un legado duradero. Santa Cruz de la Sierra creció hasta convertirse en un importante centro cultural y comercial. Su visión de integración cultural, planificación urbana y liderazgo sigue inspirando a generaciones. Monumentos, plazas y calles mantienen viva su memoria y sus enseñanzas sobre convivencia y desarrollo sostenible.</p>
+  <div class="galeria">
+    <figure class="cuadro">
+      <img src="Monumento.jpg" alt="Monumento a Ñuflo de Chávez">
+      <figcaption>Monumento en honor a Ñuflo, celebrando su contribución a la fundación y desarrollo de Santa Cruz de la Sierra, símbolo de su visión y liderazgo.</figcaption>
+    </figure>
+    <figure class="cuadro">
+      <img src="Plaza.jpg" alt="Plaza Central">
+      <figcaption>Plaza central de Santa Cruz, inspirada en su planificación urbana y punto de encuentro de la comunidad, preservando su legado cultural y arquitectónico.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 
+  PIE DE PÁGINA
+  Información final y de cierre
+-->
+<footer>
+  <p>Ñuflo de Chávez (1518 - 1568)</p>
+</footer>
+
+<!-- 
+  BOTÓN "IR ARRIBA"
+  Botón flotante que aparece al hacer scroll y permite volver al inicio
+-->
+<button id="top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+<!-- 
+  CÓDIGO JAVASCRIPT
+  Funciones que añaden interactividad a la página
+-->
+<script>
+  /*
+    FUNCIÓN TOGGLEMENU
+    Controla la visualización del menú en dispositivos móviles
+    Alterna entre mostrar y ocultar el menú al hacer clic en el icono ☰
+  */
+  function toggleMenu() {
+    const menu = document.getElementById("nav-menu");
+    menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+  }
+
+  /*
+    DETECTOR DE SCROLL
+    Controla la visibilidad del botón "ir arriba"
+    Muestra el botón cuando el usuario se desplaza más de 300px hacia abajo
+  */
+  window.onscroll = () => {
+    const topBtn = document.getElementById("top-btn");
+    if (document.documentElement.scrollTop > 300) {
+      topBtn.style.display = "block";
+    } else {
+      topBtn.style.display = "none";
+    }
+  };
+</script>
+
+</body>
+</html>
